@@ -4,10 +4,8 @@ Read the text of Word files (.doc, .docx, .docm, .dotx, .dotm) in Node.js. No Wo
 
 This is an updated fork of [word-extractor](https://github.com/morungos/node-word-extractor) by Stuart Watt, whose last release is from July 2021. You use it in the same way. The results are the same, except for the repairs below and in the [change log](CHANGELOG.md). The original author is not involved in this fork, so please report problems here.
 
-It is not on npm yet. Install it from GitHub:
-
 ```
-npm install github:neconeco0306/word-extractor-next#v1.1.0
+npm install word-extractor-next
 ```
 
 ```diff
@@ -18,7 +16,7 @@ npm install github:neconeco0306/word-extractor-next#v1.1.0
 To replace it also inside other packages, without changing them, add this to your `package.json`:
 
 ```json
-"overrides": { "word-extractor": "github:neconeco0306/word-extractor-next#v1.1.0" }
+"overrides": { "word-extractor": "npm:word-extractor-next@^1.1.0" }
 ```
 
 ## What is repaired since word-extractor 1.0.4
