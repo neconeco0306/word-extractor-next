@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, windows-latest], node: [18, 24] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '${{ matrix.node }}' }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx jest --ci

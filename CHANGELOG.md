@@ -1,5 +1,38 @@
 # Change log
 
+### 1.1.0 (word-extractor-next)
+
+.docx files
+
+ * Characters that take more than one byte no longer break at the 4,096-byte borders. See morungos/node-word-extractor#54
+ * .docm, .dotx and .dotm files are read. Before, they gave an empty text and no error
+ * Moved text is read once, not twice
+ * Furigana and pinyin above a word are left out of the text
+ * Non-breaking hyphens and `w:cr` line breaks are kept
+ * Tabs and line breaks inside tables and text boxes are kept
+ * The hidden data of fields is left out of the text
+ * Footnotes that say `w:type="normal"` and CDATA text are read
+ * Little-endian UTF-16 files are read
+ * A file without a Word document inside gives an error, not an empty text
+
+.doc files
+
+ * Some formatting codes were taken for "deleted text", and the text was lost. Fixed in the original repository in 2024 by Dmitri, but not released
+ * A euro sign and optional hyphens no longer become the word "undefined". See morungos/node-word-extractor#71
+ * Non-breaking hyphens are kept
+ * Encrypted files give an error, not garbage
+ * Damaged files that point in a circle, or that say they are huge, give an error
+ * A file with less text than it says gives the text that is there, not an empty text
+ * Words with furigana that are stored as an EQ field are kept
+ * A long field that never ends no longer takes minutes
+ * Damaged bookmarks and paragraph styles, which are not used, no longer stop the reading
+ * A read error is reported, and no longer waits for ever
+
+Both
+
+ * `extract()` takes a Uint8Array or an ArrayBuffer. See morungos/node-word-extractor#69
+ * TypeScript types are included
+
 ### 1.0.4 / 26th July 2021
 
  * Fixed issue with missing content from LibreOffice files. See #40
